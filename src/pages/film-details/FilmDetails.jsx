@@ -451,13 +451,12 @@ export default function FilmDetailsPage({ slug = "masaan" }) {
             loop={slug !== "love-hostel"}
             playsInline
             preload="auto"
-            data-loader-media="critical"
             onLoadedMetadata={slug === "love-hostel" ? startLoveHostelVideoAt : undefined}
             onEnded={slug === "love-hostel" ? replayLoveHostelVideoFromStart : undefined}
             aria-label={`${film.title} film excerpt, playing on a continuous loop`}
           /> : (
             <img
-              className="film-details-banner-still"
+              className="film-details-banner-still" fetchPriority="high"
               src={film.featureStill}
               alt=""
               onError={(event) => {

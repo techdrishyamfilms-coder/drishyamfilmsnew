@@ -69,7 +69,7 @@ export default function FilmTrailerSection({
             )) : (
               <button type="button" className="film-trailer-preview" aria-label={`Play ${filmName} official trailer`}
                 onClick={() => setPlayerMode("inline")}>
-                <img src={poster} alt="" decoding="async" />
+                <img src={poster} alt="" loading="lazy" decoding="async" fetchPriority="low" />
                 <span className="film-trailer-play" aria-hidden="true"><span>&#9654;</span></span>
               </button>
             )}

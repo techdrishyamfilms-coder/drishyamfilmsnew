@@ -1,4 +1,8 @@
-const images = import.meta.glob("../assets/images/siya/*.jpg", {
+// 4.jpg and 6.jpg are identical to 3.jpg and 5.jpg, respectively.
+const images = import.meta.glob([
+  "../assets/images/siya/*.jpg",
+  "!../assets/images/siya/{4,6}.jpg",
+], {
   eager: true,
   query: "?url",
   import: "default",

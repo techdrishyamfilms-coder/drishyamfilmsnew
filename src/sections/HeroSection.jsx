@@ -1,19 +1,44 @@
 import { useEffect, useRef, useState } from "react";
+import { preload } from "react-dom";
 import { slides, sliderVideos } from "../data/homeData";
 import TicketButton from "../components/TicketButton";
 import Arrow from "../components/Arrow";
-import pinkLogo from "../assets/logo/pink.png";
 
-export default function HeroSection({ activeSlide, setActiveSlide }) {
+export default function HeroSection({ activeSlide, setActiveSlide, rotating }) {
   const start = useRef(null);
+  const videoRef = useRef(null);
   const hero = slides[activeSlide];
-  const [mediaReady, setMediaReady] = useState(false);
+  preload(hero.poster, { as: "image", fetchPriority: "high" });
   const [mediaPlaying, setMediaPlaying] = useState(false);
-  const activeVideo = sliderVideos[activeSlide];
+  const activeVideo = rotating ? hero.preview : sliderVideos[activeSlide];
   useEffect(() => {
-    setMediaReady(false);
     setMediaPlaying(false);
-  }, [activeSlide, activeVideo]);
+    const video = videoRef.current;
+    let timer;
+    let inView = true;
+    const updatePlayback = () => {
+      clearTimeout(timer);
+      if (!inView || document.hidden) {
+        video.pause();
+        return;
+      }
+      video.play().catch(() => {}); // The first frame stays visible if autoplay is blocked.
+      if (rotating) {
+        timer = setTimeout(() => setActiveSlide(index => (index + 1) % slides.length), 7000);
+      }
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      updatePlayback();
+    });
+    observer.observe(video.parentElement);
+    document.addEventListener("visibilitychange", updatePlayback);
+    return () => {
+      clearTimeout(timer);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", updatePlayback);
+    };
+  }, [activeVideo, rotating, setActiveSlide]);
   const move = (step) => setActiveSlide(value => (value + step + slides.length) % slides.length);
   return (
     <section id="top" className="hero" aria-label="Featured films" aria-roledescription="carousel"
@@ -37,19 +62,13 @@ export default function HeroSection({ activeSlide, setActiveSlide }) {
         start.current = null;
         if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1);
       }}>
-      <div className={`hero-asset-loader${mediaReady ? " is-hidden" : ""}`} aria-hidden={mediaReady}>
-        <img src={pinkLogo} alt="" />
-      </div>
-      {activeVideo ? (
-        <video key={sliderVideos[activeSlide]} className="hero-media"
-          src={activeVideo} autoPlay loop muted playsInline preload="auto"
-          data-loader-media="critical"
-          onCanPlay={() => setMediaReady(true)} onLoadedData={() => setMediaReady(true)}
-          onPlaying={() => setMediaPlaying(true)}
-          aria-hidden="true" />
-      ) : (
-        <img className="hero-media" src={hero.image} alt="" onLoad={() => setMediaReady(true)} aria-hidden="true" />
-      )}
+      <video ref={videoRef} key={activeVideo} className="hero-media"
+        poster={hero.poster} autoPlay loop muted playsInline preload="auto"
+        onPlaying={() => setMediaPlaying(true)}
+        aria-hidden="true">
+        {rotating && <source media="(max-width: 768px)" src={hero.mobilePreview} type="video/mp4" />}
+        <source src={activeVideo} type="video/mp4" />
+      </video>
       {hero.title !== "SIYA" && (
         <p className={`hero-tagline${mediaPlaying ? " is-visible" : ""}`}>Stories with Soul</p>
       )}

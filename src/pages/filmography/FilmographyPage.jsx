@@ -14,41 +14,11 @@ import umrikaPoster from "../../assets/images/movieposter/Umrika.jpg";
 import ankhonDekhiPoster from "../../assets/images/movieposter/Ankhon-Dekhi.jpg";
 import xPastIsPresentPoster from "../../assets/images/movieposter/X-Past-Is-Present.jpg";
 import waitingPoster from "../../assets/images/movieposter/Waiting.jpg";
-import ankhonDekhiStill from "../../assets/AANKHON-DEKHI/gallery-web/Ankhon Dekhi Film still 1.jpg";
-import masaanStill from "../../assets/images/masaan-our-stories.jpg";
-import umrikaStill from "../../assets/UMRIKA/gallery-web/Rama (Suraj Sharma) arrives in the big city.jpg";
-import waitingStill from "../../assets/film-banners/waiting-banner.png";
-import xPastIsPresentStill from "../../assets/film-banners/x-past-is-present-banner.jpg";
-import dhanakStill from "../../assets/film-gallery/dhanak/dhanak-01.jpg";
-import newtonStill from "../../assets/NEWTON/l.jpg";
-import rukhStill from "../../assets/film-banners/rukh-banner.jpg";
-import kadviHawaStill from "../../assets/KADWI-HAWA/gallery-web/DARKWIND_siddharthahajra-362.jpg";
-import kaamyaabStill from "../../assets/film-gallery/kaamyaab/trailer-1.jpg";
-import ramPrasadKiTehrviStill from "../../assets/film-gallery/ram-prasad-ki-tehrvi/trailer-1.jpg";
-import trystWithDestinyStill from "../../assets/film-banners/tryst-with-destiny-banner.jpg";
-import loveHostelStill from "../../assets/film-banners/love-hostel-banner.jpg";
-import siyaStill from "../../assets/images/siya/3.jpg";
 import "../../styles/filmography.css";
 
 const artwork = { Dhanak: dhanakPoster, Masaan: masaanPoster, Newton: newtonPoster, Rukh: rukhPoster, "Ram Prasad Ki Tehrvi": ramPrasadKiTehrviPoster, "Kadvi Hawa": kadviHawaPoster, "Tryst with Destiny": trystWithDestinyPoster, Kaamyaab: kaamyaabPoster, "Love Hostel": loveHostelPoster, Umrika: umrikaPoster, "Aankhon Dekhi": ankhonDekhiPoster, "X - Past Is Present": xPastIsPresentPoster, Waiting: waitingPoster, Siya: siyaPoster };
 const featuredSlugs = new Set(["masaan", "dhanak", "siya", "newton", "love-hostel", "x-past-is-present", "rukh", "tryst-with-destiny", "waiting", "kadvi-hawa", "umrika", "ram-prasad-ki-tehrvi", "kaamyaab", "ankhon-dekhi"]);
 const featuredFilms = filmography.filter((film) => featuredSlugs.has(film.slug));
-const reelStills = {
-  "ankhon-dekhi": ankhonDekhiStill,
-  masaan: masaanStill,
-  umrika: umrikaStill,
-  waiting: waitingStill,
-  "x-past-is-present": xPastIsPresentStill,
-  dhanak: dhanakStill,
-  newton: newtonStill,
-  rukh: rukhStill,
-  "kadvi-hawa": kadviHawaStill,
-  kaamyaab: kaamyaabStill,
-  "ram-prasad-ki-tehrvi": ramPrasadKiTehrviStill,
-  "tryst-with-destiny": trystWithDestinyStill,
-  "love-hostel": loveHostelStill,
-  siya: siyaStill,
-};
 const releaseYears = [...new Set(featuredFilms.map((film) => film.year))].sort((a, b) => b - a);
 const sortFilms = {
   newest: (a, b) => b.year - a.year,
@@ -71,18 +41,7 @@ export default function FilmographyPage({ onNavigate }) {
   }, [query, year, sort]);
   const go = (target) => (event) => { if (onNavigate) { event.preventDefault(); onNavigate(target); } };
   return <div className="filmography-page">
-    <section className="filmography-intro filmography-intro--all-films">
-      <div className="filmography-reel" aria-hidden="true">
-        <div className="filmography-reel-track">
-          {[0, 1].map((copy) => (
-            <div className="filmography-reel-strip" key={copy}>
-              {featuredFilms.map((film) => (
-                <img key={film.slug} src={reelStills[film.slug]} alt="" decoding="async" />
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
+    <section className="filmography-intro">
       <h1>Stories from <em>India.</em></h1>
       <p className="filmography-lead">A collection of films shaped by distinct voices, places and points of view.</p>
     </section>

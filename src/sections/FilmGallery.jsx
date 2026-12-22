@@ -10,6 +10,11 @@ export default function FilmGallery({
   const [activeIndex, setActiveIndex] = useState(null);
   const previousIndex = (slideIndex - 1 + images.length) % images.length;
   const nextIndex = (slideIndex + 1) % images.length;
+  // Keep one extra frame on each side ready for the carousel transition.
+  const nearSlide = (index) => {
+    const distance = Math.abs(index - slideIndex);
+    return Math.min(distance, images.length - distance) <= 2;
+  };
   const moveSlide = (step) => setSlideIndex((index) => (index + step + images.length) % images.length);
 
   return (
@@ -38,12 +43,12 @@ export default function FilmGallery({
               aria-label={`View ${filmName} image ${index + 1}`}
               tabIndex={index === slideIndex ? 0 : -1}
             >
-              <img
+              {nearSlide(index) && <img
                 src={item.poster}
                 alt={item.alt}
                 loading="lazy"
                 decoding="async"
-              />
+              />}
             </button>
           </figure>
         ))}
@@ -60,7 +65,7 @@ export default function FilmGallery({
             image: image.poster,
             alt: image.alt,
             title: filmName,
-            category: item.category || `FILM STILL / ${String(index + 1).padStart(2, "0")}`,
+            category: image.category || `FILM STILL / ${String(index + 1).padStart(2, "0")}`,
           }))}
           initialIndex={activeIndex}
           onClose={() => setActiveIndex(null)}

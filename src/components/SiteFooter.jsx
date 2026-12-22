@@ -63,13 +63,16 @@ export default function SiteFooter({ onNavigate }) {
               Our Films
             </a>
             <a
-              href="/awards-gallery"
-              onClick={(e) => link(e, "/awards-gallery")}
+              href="/international-films"
+              onClick={(e) => link(e, "/international-films")}
             >
-              Awards &amp; Gallery
+              Drishyam Films International
+            </a>
+            <a href="/drishyam-play" onClick={(e) => link(e, "/drishyam-play")}>
+              Drishyam Play
             </a>
             <a href="/contact-us" onClick={(e) => link(e, "/contact-us")}>
-              Contact Us
+              Let&apos;s connect
             </a>
           </div>
           <div>

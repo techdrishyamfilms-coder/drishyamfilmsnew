@@ -8,7 +8,7 @@ import InternalLink from "../components/InternalLink";
 import Arrow from "../components/Arrow";
 
 export default function FilmCatalog({ onNavigate }) {
-  const { catalogRef, activeFilmIndex } = useFilmCatalog();
+  const { catalogRef, activeFilmIndex, nearCatalog } = useFilmCatalog();
   const overlayRef = useRef(null);
   const swipeStart = useRef(null);
   const film = films[activeFilmIndex];
@@ -58,8 +58,8 @@ export default function FilmCatalog({ onNavigate }) {
           {films.map((item, index) => (
             <video key={item.title}
               className={`catalog-media ${index === activeFilmIndex ? "is-active" : ""}`}
-              src={item.video} autoPlay={index === activeFilmIndex} muted loop={!item.startAt} playsInline
-              preload={index === activeFilmIndex ? "metadata" : "none"}
+              src={nearCatalog && index === activeFilmIndex ? item.video : undefined}
+              autoPlay muted loop={!item.startAt} playsInline preload="none"
               onLoadedMetadata={(event) => startVideoAt(event, item.startAt)}
               onEnded={(event) => restartVideoAt(event, item.startAt)}
               aria-hidden="true" />

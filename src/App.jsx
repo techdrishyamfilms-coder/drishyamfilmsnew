@@ -8,7 +8,8 @@ import HeroSection from "./sections/HeroSection";
 import ContactSection from "./sections/ContactSection";
 import OurStoriesSection from "./sections/OurStoriesSection";
 import { useEffect, useLayoutEffect, useState } from "react";
-import { slides } from "./data/homeData";
+import { preload } from "react-dom";
+import cinemaBanner from "./assets/film-banners/Drishyam-Films.webp";
 import { internationalFilms } from "./data/archiveData";
 
 import FilmDetailsPage from "./pages/film-details/FilmDetails";
@@ -30,65 +31,22 @@ export default function App() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [modal, setModal] = useState(null);
   const [appLoading, setAppLoading] = useState(true);
-  const { currentPath, routeVersion, navigate, scroll } = useNavigation();
+  const { currentPath, routeVersion, navigate } = useNavigation();
   const isFilmDetailsEntry = currentPath.startsWith("/film-details/");
   const isFilmDetail = currentPath.startsWith("/drishyam-films/");
   const legacyFilmSlug = isFilmDetail ? currentPath.slice("/drishyam-films/".length) : "";
   const isInternationalFilmDetail = internationalFilms.some(({ slug }) => slug === legacyFilmSlug)
     && Object.hasOwn(featuredFilmDetails, legacyFilmSlug);
-  const waitForRouteMedia = routeVersion === 0 || !(isFilmDetailsEntry || isInternationalFilmDetail);
 
-  // Film detail banners show their poster while the video loads in the background.
   useLayoutEffect(() => {
-    setAppLoading(waitForRouteMedia);
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-  }, [routeVersion, waitForRouteMedia]);
+  }, [routeVersion]);
+
+  // A slow video or a third-party thumbnail must never block the entire page.
   useEffect(() => {
-    if (!waitForRouteMedia) return undefined;
-
-    let cancelled = false;
-    const finish = () => {
-      if (cancelled) return;
-      window.requestAnimationFrame(() => {
-        if (!cancelled) setAppLoading(false);
-      });
-    };
-
-    const waitForEvent = (element, isReady, events) => {
-      if (isReady()) return Promise.resolve();
-      return new Promise(resolve => {
-        const done = () => {
-          events.forEach(event => element.removeEventListener(event, done));
-          resolve();
-        };
-        events.forEach(event => element.addEventListener(event, done, { once: true }));
-      });
-    };
-
-    const pageReady = document.readyState === "complete"
-      ? Promise.resolve()
-      : new Promise(resolve => window.addEventListener("load", resolve, { once: true }));
-    const fontsReady = document.fonts?.ready?.catch(() => undefined) || Promise.resolve();
-    // Only wait for initial, eager media. Below-the-fold images remain lazy so the
-    // first screen becomes available as quickly as possible.
-    const imagesReady = [...document.images]
-      .filter(image => image.loading !== "lazy")
-      .map(image => waitForEvent(image, () => image.complete, ["load", "error"]));
-    const videosReady = [...document.querySelectorAll("[data-loader-media=\"critical\"]")]
-      .map(video => waitForEvent(video, () => video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA, ["loadeddata", "canplay", "error"]));
-
-    Promise.all([pageReady, fontsReady, ...imagesReady, ...videosReady]).then(finish);
-    return () => {
-      cancelled = true;
-    };
-  }, [routeVersion, waitForRouteMedia]);
-  useEffect(() => {
-    if (currentPath !== "/") return undefined;
-    const timer = window.setTimeout(() => {
-      setActiveSlide(index => (index + 1) % slides.length);
-    }, 7000);
-    return () => window.clearTimeout(timer);
-  }, [activeSlide, currentPath]);
+    const frame = requestAnimationFrame(() => setAppLoading(false));
+    return () => cancelAnimationFrame(frame);
+  }, []);
   useEffect(() => {
     document.documentElement.dataset.theme = "light";
   }, []);
@@ -107,6 +65,9 @@ export default function App() {
   const hasOriginalFilmDetails = Object.hasOwn(featuredFilmDetails, filmDetailsSlug)
     || ["masaan", "dhanak", "siya", "newton", "love-hostel", "x-past-is-present", "rukh", "tryst-with-destiny", "waiting"].includes(filmDetailsSlug);
   const isInternationalFilms = currentPath === "/international-films";
+  if (isFilmography || isInternationalFilms) {
+    preload(cinemaBanner, { as: "image", fetchPriority: "high" });
+  }
   const isDrishyamPlay = currentPath === "/drishyam-play";
   const isStandaloneAbout = aboutPaths.includes(currentPath);
   return (
@@ -173,7 +134,7 @@ export default function App() {
             activeSlide={activeSlide}
             setActiveSlide={setActiveSlide}
             setModal={setModal}
-            scroll={scroll}
+            rotating={currentPath === "/"}
           />
           <OurStoriesSection />
           <FilmCatalog onNavigate={navigate} />

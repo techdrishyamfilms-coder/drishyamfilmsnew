@@ -20,96 +20,15 @@
     padding: calc(var(--header-height, 92px) + 100px) max(6vw, calc((100vw - 1380px) / 2));
     overflow: hidden;
     color: #fff;
-    background: #090d19 url("../assets/film-banners/Drishyam-Films.png") center 42% / cover no-repeat;
+    background: #090d19 url("../assets/film-banners/Drishyam-Films.webp") 78% center / cover no-repeat;
 }
 
 .filmography-intro::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, #090d19c9 0%, #090d1970 42%, #090d191a 78%, transparent 100%);
-    pointer-events: none;
-}
-
-.filmography-intro--all-films {
-    isolation: isolate;
-    background-image: url("../assets/film-banners/Drishyam-Films.png");
-    background-position: center;
-}
-
-.filmography-intro--all-films::before {
-    z-index: 1;
-    background:
-        linear-gradient(180deg, #090d1973, transparent 25%, transparent 70%, #090d1980),
-        linear-gradient(90deg, #090d19eb 0%, #090d19a6 42%, #090d1926 85%);
-}
-
-.filmography-intro--all-films :is(h1, .filmography-lead) {
-    z-index: 2;
-}
-
-.filmography-reel {
-    position: absolute;
-    inset: 59% -8vw auto;
-    z-index: 0;
-    transform: rotate(-6deg);
-    pointer-events: none;
-}
-
-.filmography-reel-track {
-    display: flex;
-    width: max-content;
-    padding-block: 14px;
-    background-color: #151518;
-    background-image:
-        repeating-linear-gradient(90deg, #b7a891a6 0 8px, transparent 8px 16px),
-        repeating-linear-gradient(90deg, #b7a891a6 0 8px, transparent 8px 16px);
-    background-size: 100% 5px;
-    background-repeat: no-repeat;
-    background-position: top 4px left, bottom 4px left;
-    box-shadow: 0 14px 38px #050608a6;
-    transform: translateX(-6%);
-}
-
-.filmography-reel-strip {
-    display: flex;
-    flex: none;
-}
-
-.filmography-reel-strip img {
-    display: block;
-    width: clamp(150px, 19vw, 290px);
-    aspect-ratio: 16 / 9;
-    margin-inline-end: 8px;
-    object-fit: cover;
-}
-
-.filmography-reel-control {
-    position: absolute;
-    right: max(20px, 4vw);
-    bottom: 20px;
-    z-index: 2;
-    min-height: 44px;
-    padding-inline: 14px;
-    border: 1px solid #ffffff70;
-    border-radius: 4px;
-    background: #090d19d9;
-    color: #fff;
-    font: 600 12px/1 var(--font-sans);
-}
-
-.filmography-reel-control:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 3px;
-}
-
-.filmography-intro--international {
-    background-image: url("../assets/film-banners/Drishyam-Films.png");
-    background-position: 78% center;
-}
-
-.filmography-intro--international::before {
     background: linear-gradient(90deg, #090d19d9 0%, #090d19a6 47%, #090d1926 82%);
+    pointer-events: none;
 }
 
 .filmography-kicker {
@@ -867,14 +786,8 @@ select):focus-visible {
         min-height: 58svh;
         padding: calc(var(--header-height, 88px) + 34px) 22px 52px;
     }
-    .filmography-intro--international::before {
+    .filmography-intro::before {
         background: linear-gradient(90deg, #090d19e0, #090d197a);
-    }
-    .filmography-intro--all-films {
-        background-position: 52% center;
-    }
-    .filmography-intro--all-films::before {
-        background: linear-gradient(90deg, #090d19bd, #090d194d);
     }
     .filmography-collection {
         padding: 58px 20px 72px;

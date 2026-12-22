@@ -3749,6 +3749,7 @@ main .site-header.is-scrolled {
 }
 
 .film-gallery-carousel-arrows {
+    pointer-events: none;
     position: absolute;
     z-index: 5;
     top: 50%;
@@ -3761,6 +3762,7 @@ main .site-header.is-scrolled {
 }
 
 .film-gallery-carousel-arrows button {
+    pointer-events: auto;
     display: grid;
     place-items: center;
     width: 48px;

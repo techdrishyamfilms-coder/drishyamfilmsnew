@@ -4,16 +4,19 @@ import { films } from "../data/homeData";
 export default function useFilmCatalog() {
   const catalogRef = useRef(null);
   const [activeFilmIndex, setActiveFilmIndex] = useState(0);
+  const [nearCatalog, setNearCatalog] = useState(false);
   useEffect(() => {
     let frame;
     const updateCatalog = () => {
       const section = catalogRef.current;
       if (!section) return;
+      const bounds = section.getBoundingClientRect();
+      setNearCatalog(bounds.top < window.innerHeight + 300 && bounds.bottom > -300);
       const progress = Math.min(
         1,
         Math.max(
           0,
-          -section.getBoundingClientRect().top /
+          -bounds.top /
             Math.max(section.offsetHeight - window.innerHeight, 1),
         ),
       );
@@ -34,5 +37,5 @@ export default function useFilmCatalog() {
       window.removeEventListener("resize", onScroll);
     };
   }, []);
-  return { catalogRef, activeFilmIndex };
+  return { catalogRef, activeFilmIndex, nearCatalog };
 }

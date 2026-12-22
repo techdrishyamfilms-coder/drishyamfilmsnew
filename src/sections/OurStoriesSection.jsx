@@ -16,14 +16,23 @@ export default function OurStoriesSection() {
     const video = videoRef.current;
     if (!video || !("IntersectionObserver" in window)) return undefined;
 
+    let resumeMutedVideo = false;
     const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting || attemptedAutoplay.current) return;
+      if (!entry.isIntersecting) {
+        if (video.muted && !video.paused) {
+          video.pause();
+          resumeMutedVideo = true;
+        }
+        return;
+      }
+      if (entry.intersectionRatio < 0.35 || (attemptedAutoplay.current && !resumeMutedVideo)) return;
+      resumeMutedVideo = false;
       attemptedAutoplay.current = true;
       video.muted = true;
       video.play().catch(() => {
         // Keep the branded play overlay available if the browser blocks autoplay.
       });
-    }, { threshold: 0.35 });
+    }, { threshold: [0, 0.35] });
 
     observer.observe(video);
     return () => {
@@ -86,7 +95,7 @@ export default function OurStoriesSection() {
           muted
           playsInline
           controls
-          preload="metadata"
+          preload="none"
           onPlaying={handlePlaying}
           aria-label="Drishyam Films — Our Story"
         />

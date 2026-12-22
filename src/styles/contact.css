@@ -79,7 +79,7 @@
     display: grid;
     justify-items: center;
     padding: clamp(40px, 8vw, 144px) clamp(16px, 5vw, 80px) clamp(36px, 5vw, 90px);
-    background: #e3ebe3 url("../assets/images/contact-map.png") center / cover no-repeat;
+    background: #e3ebe3 url("../assets/images/contact-map.webp") center / cover no-repeat;
 }
 
 .cu-map-content {

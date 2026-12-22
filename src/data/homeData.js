@@ -25,13 +25,26 @@ export const sliderVideos = [
   waitingCatalogVideo,
 ];
 
+const previews = import.meta.glob("../assets/hero-previews/*.{mp4,webp}", {
+  eager: true,
+  import: "default",
+});
+
 export const slides = [
   { title: "Love Hostel", slug: "love-hostel", kicker: "A ZEE5 ORIGINAL FILM", date: "2022 RELEASE", image: loveHostelPoster },
   { title: "X - Past Is Present", slug: "x-past-is-present", kicker: "A DRISHYAM FILMS PRESENTATION", date: "2015 RELEASE", image: xPastIsPresentPoster },
   { title: "Rukh", slug: "rukh", kicker: "A DRISHYAM FILMS PRESENTATION", date: "2017 RELEASE", image: rukhPoster },
   { title: "TWD", slug: "tryst-with-destiny", kicker: "TRYST WITH DESTINY", date: "2020 RELEASE", image: twdPoster },
   { title: "Waiting", slug: "waiting", kicker: "A DRISHYAM FILMS PRESENTATION", date: "2016 RELEASE", image: waitingPoster },
-];
+].map(slide => {
+  const base = `../assets/hero-previews/${slide.slug}`;
+  return {
+    ...slide,
+    poster: previews[base + ".webp"],
+    mobilePreview: previews[base + "-mobile.mp4"],
+    preview: previews[base + ".mp4"],
+  };
+});
 
 export const films = [
   {
